@@ -1,0 +1,20 @@
+{
+  "name": "wraeclast-warmap-discord",
+  "version": "1.0.0",
+  "description": "Discord bot for documenting the Conquerors of Wraeclast league using official API.",
+  "homepage": "https://github.com/EHD402/Wraeclast-WarMap-Discord#readme",
+  "bugs": {
+    "url": "https://github.com/EHD402/Wraeclast-WarMap-Discord/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EHD402/Wraeclast-WarMap-Discord.git"
+  },
+  "license": "ISC",
+  "author": "EHD402",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
