@@ -12,9 +12,12 @@
   },
   "license": "ISC",
   "author": "EHD402",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
   }
 }
