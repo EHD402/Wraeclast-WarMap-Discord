@@ -1,6 +1,7 @@
-import { Client, Events, GatewayIntentBits, EmbedBuilder } from "discord.js";
+import { Client, Events, GatewayIntentBits, EmbedBuilder, AttachmentBuilder } from "discord.js";
 
 import { getData } from "./getData.js";
+import { drawMap } from "./drawMap.js";
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds ]});
 
@@ -38,6 +39,22 @@ client.on(Events.InteractionCreate, async (interaction) => {
             console.log(err);
 
             await interaction.reply("Data could not load, try again later.")
+        }
+    }
+
+    // Display all the castles on a canvas
+    if (interaction.commandName === "castles") {
+        await interaction.deferReply();
+
+        try {
+            const json = await getData();
+            const image = drawMap(json);
+            const file = new AttachmentBuilder(image, { name: "map.png" });
+            await interaction.editReply({ files: [file] });
+        } catch (err) {
+            console.error(err);
+
+            await interaction.reply("Could not draw the map, try again later.");
         }
     }
 });
